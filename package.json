@@ -1,0 +1,19 @@
+{
+  "name": "arca-inmobiliaria",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Monorepo del sitio web inmobiliario Arca: frontend (React + Vite + Tailwind) y backend.",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @arca/frontend",
+    "build": "npm run build -w @arca/frontend",
+    "preview": "npm run preview -w @arca/frontend",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

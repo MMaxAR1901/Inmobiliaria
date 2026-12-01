@@ -1,0 +1,7 @@
+{
+  "name": "@arca/backend",
+  "private": true,
+  "version": "0.1.0",
+  "description": "API del sitio Arca: autenticación y roles, propiedades, fotos, búsqueda y solicitudes. Django + DRF.",
+  "scripts": {}
+}

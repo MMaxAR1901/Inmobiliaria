@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Admin — Propiedades</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap">
+<style>
+body{margin:0;background:#F3F4F2}
+a{color:#0F5B47}a:hover{color:#0A4134}
+input,select,button{font:inherit}
+</style>
+</helmet>
+<div style="font-family: Inter, system-ui, sans-serif; color: #16191D; background: #F3F4F2; min-height: 100vh; display: flex; flex-wrap: wrap">
+
+  <!-- Sidebar -->
+  <aside style="flex: 1 1 240px; max-width: 100%; background: #16191D; color: #E7E9EB; padding: 22px 16px; box-sizing: border-box; display: flex; flex-direction: column; gap: 28px">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 10px; text-decoration: none; color: #FFFFFF; padding: 0 8px">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0F5B47"></rect><path d="M8 22V14l8-6 8 6v8" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"></path><path d="M13 22v-5h6v5" fill="none" stroke="#FFFFFF" stroke-width="2"></path></svg>
+      <span style="display: flex; flex-direction: column"><span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 700; font-size: 16px">Arca</span><span style="font-size: 12px; color: #A9AFB5">Panel de administración</span></span>
+    </a>
+    <nav aria-label="Administración" style="display: flex; flex-direction: column; gap: 2px">
+      <a href="AdminResumen.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #C9CDD1; font-weight: 500; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1.5"></rect><rect x="14" y="3" width="7" height="5" rx="1.5"></rect><rect x="14" y="12" width="7" height="9" rx="1.5"></rect><rect x="3" y="16" width="7" height="5" rx="1.5"></rect></svg>Resumen</a>
+      <a href="AdminPropiedades.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #FFFFFF; background: #2A2F35; font-weight: 600; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"></path></svg>Propiedades</a>
+      <a href="AdminCalendario.dc.html" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #C9CDD1; font-weight: 500; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>Calendario</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #C9CDD1; font-weight: 500; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"></path></svg>Clientes y leads</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #C9CDD1; font-weight: 500; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>Agentes</a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #C9CDD1; font-weight: 500; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"></path></svg>Mensajes<span style="margin-left: auto; background: #0F5B47; color: #FFFFFF; border-radius: 999px; padding: 2px 8px; font-size: 12px; font-weight: 600">5</span></a>
+      <a href="#" style="display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 12px; border-radius: 10px; text-decoration: none; color: #C9CDD1; font-weight: 500; font-size: 14px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>Reportes</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 12px; padding: 12px 8px; border-top: 1px solid #2E3339">
+      <div aria-hidden="true" style="width: 38px; height: 38px; border-radius: 999px; background: #E3EFEA; color: #0F5B47; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px">LR</div>
+      <div style="display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 600; color: #FFFFFF">Laura Ríos</span><span style="font-size: 12px; color: #A9AFB5">Administradora</span></div>
+    </div>
+  </aside>
+
+  <!-- Content -->
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column">
+    <header style="background: #FFFFFF; border-bottom: 1px solid #E2E4E1; padding: 16px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+      <div style="display: flex; flex-direction: column; gap: 2px">
+        <h1 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-size: 24px; letter-spacing: -0.01em; font-weight: 700">Propiedades</h1>
+        <span style="font-size: 14px; color: #5B636B">Lo que publiques aquí aparece en el sitio web.</span>
+      </div>
+      <div style="margin-left: auto; display: flex; gap: 10px">
+        <button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid #DADDD9; background: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"></path></svg>Exportar</button>
+        <button type="button" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 0; background: #0F5B47; color: #FFFFFF; font-weight: 600; font-size: 14px; cursor: pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Nueva propiedad</button>
+      </div>
+    </header>
+
+    <main style="padding: 24px 32px 32px; display: flex; flex-direction: column; gap: 18px">
+      <div role="tablist" aria-label="Estado" style="display: flex; flex-wrap: wrap; gap: 4px; border-bottom: 1px solid #E2E4E1">
+        <button type="button" role="tab" aria-selected="true" style="min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid #0F5B47; background: transparent; font-weight: 600; font-size: 14px; color: #16191D; cursor: pointer">Todas <span style="color: #5B636B; font-weight: 500">62</span></button>
+        <button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-weight: 500; font-size: 14px; color: #3F464D; cursor: pointer">Publicadas <span style="color: #5B636B">48</span></button>
+        <button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-weight: 500; font-size: 14px; color: #3F464D; cursor: pointer">Borradores <span style="color: #5B636B">6</span></button>
+        <button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-weight: 500; font-size: 14px; color: #3F464D; cursor: pointer">Apartadas <span style="color: #5B636B">3</span></button>
+        <button type="button" role="tab" aria-selected="false" style="min-height: 44px; padding: 0 14px; border: 0; border-bottom: 2px solid transparent; background: transparent; font-weight: 500; font-size: 14px; color: #3F464D; cursor: pointer">Vendidas <span style="color: #5B636B">5</span></button>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <label style="flex: 1 1 260px; max-width: 420px; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; border: 1px solid #DADDD9; border-radius: 10px; background: #FFFFFF">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#5B636B" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Buscar propiedad</span>
+          <input type="search" placeholder="Buscar por nombre, ID o colonia" style="flex: 1; border: 0; outline: none; font-size: 14px; min-width: 0">
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3F464D">Tipo
+          <select style="min-height: 44px; border-radius: 10px; border: 1px solid #DADDD9; background: #FFFFFF; padding: 0 12px; font-size: 14px"><option>Todos</option><option>Casa</option><option>Departamento</option><option>Terreno</option><option>Oficina</option></select>
+        </label>
+        <label style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #3F464D">Agente
+          <select style="min-height: 44px; border-radius: 10px; border: 1px solid #DADDD9; background: #FFFFFF; padding: 0 12px; font-size: 14px"><option>Todos</option><option>Andrea Montes</option><option>Jorge Peña</option><option>Valeria Gómez</option></select>
+        </label>
+      </div>
+
+      <section style="background: #FFFFFF; border: 1px solid #E2E4E1; border-radius: 16px; overflow-x: auto">
+        <table style="width: 100%; min-width: 980px; border-collapse: collapse; font-size: 14px">
+          <thead>
+            <tr style="text-align: left; color: #5B636B; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; background: #FAFAF9">
+              <th style="padding: 14px 16px 14px 20px; font-weight: 600; width: 32px"><input type="checkbox" aria-label="Seleccionar todas" style="width: 18px; height: 18px; accent-color: #0F5B47"></th>
+              <th style="padding: 14px 12px; font-weight: 600">Propiedad</th>
+              <th style="padding: 14px 12px; font-weight: 600">Precio</th>
+              <th style="padding: 14px 12px; font-weight: 600">Tipo</th>
+              <th style="padding: 14px 12px; font-weight: 600">Estado</th>
+              <th style="padding: 14px 12px; font-weight: 600; text-align: right">Visitas</th>
+              <th style="padding: 14px 12px; font-weight: 600">Agente</th>
+              <th style="padding: 14px 12px; font-weight: 600">Actualizada</th>
+              <th style="padding: 14px 20px 14px 12px; font-weight: 600; text-align: right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="8">
+              <tr style="border-top: 1px solid #ECEEEB">
+                <td style="padding: 12px 16px 12px 20px"><input type="checkbox" aria-label="Seleccionar" style="width: 18px; height: 18px; accent-color: #0F5B47"></td>
+                <td style="padding: 12px">
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <div aria-hidden="true" style="width: 64px; height: 48px; flex-shrink: 0; border-radius: 8px; background-color: {{r.tone}}; background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.35) 0 2px, transparent 2px 10px)"></div>
+                    <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+                      <span style="font-weight: 600">{{r.title}}</span>
+                      <span style="font-size: 13px; color: #5B636B">{{r.id}} · {{r.location}}</span>
+                    </div>
+                  </div>
+                </td>
+                <td style="padding: 12px; font-weight: 600; white-space: nowrap">{{r.price}}</td>
+                <td style="padding: 12px; color: #3F464D">{{r.type}}</td>
+                <td style="padding: 12px"><span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; border-radius: 999px; padding: 5px 10px; white-space: nowrap; {{r.statusStyle}}"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 999px; background: currentColor"></span>{{r.status}}</span></td>
+                <td style="padding: 12px; text-align: right; font-variant-numeric: tabular-nums">{{r.visits}}</td>
+                <td style="padding: 12px; color: #3F464D; white-space: nowrap">{{r.agent}}</td>
+                <td style="padding: 12px; color: #5B636B; white-space: nowrap">{{r.updated}}</td>
+                <td style="padding: 12px 20px 12px 12px">
+                  <div style="display: flex; justify-content: flex-end; gap: 4px">
+                    <button type="button" aria-label="Editar propiedad" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E2E4E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16191D" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"></path></svg></button>
+                    <a href="Propiedad.dc.html" aria-label="Ver en el sitio" style="width: 40px; height: 40px; box-sizing: border-box; border-radius: 8px; border: 1px solid #E2E4E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16191D" stroke-width="2" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle></svg></a>
+                    <button type="button" aria-label="Más opciones" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E2E4E1; background: #FFFFFF; display: flex; align-items: center; justify-content: center; cursor: pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="#16191D" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg></button>
+                  </div>
+                </td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-top: 1px solid #ECEEEB; font-size: 14px; color: #5B636B; min-width: 980px; box-sizing: border-box">
+          <span>Mostrando 1–8 de 62</span>
+          <nav aria-label="Paginación" style="display: flex; gap: 4px">
+            <button type="button" aria-label="Página anterior" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E2E4E1; background: #FFFFFF; cursor: pointer">‹</button>
+            <button type="button" aria-current="page" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #0F5B47; background: #0F5B47; color: #FFFFFF; font-weight: 600; cursor: pointer">1</button>
+            <button type="button" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E2E4E1; background: #FFFFFF; cursor: pointer">2</button>
+            <button type="button" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E2E4E1; background: #FFFFFF; cursor: pointer">3</button>
+            <button type="button" aria-label="Página siguiente" style="width: 40px; height: 40px; border-radius: 8px; border: 1px solid #E2E4E1; background: #FFFFFF; cursor: pointer">›</button>
+          </nav>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1180}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const S = {
+      pub: 'background: #E3EFEA; color: #0A4134;',
+      draft: 'background: #EEF0ED; color: #3F464D;',
+      hold: 'background: #FDEBD3; color: #7A3E05;',
+      sold: 'background: #E1E9FB; color: #1E3F8A;'
+    };
+    return {
+      rows: [
+        { id: 'ARC-1042', title: 'Residencia con jardín', location: 'Lomas de Chapultepec', price: '$24,500,000', type: 'Casa', status: 'Publicada', statusStyle: S.pub, visits: '1,284', agent: 'Andrea Montes', updated: 'Hoy, 9:12', tone: '#CFD8D3' },
+        { id: 'ARC-1038', title: 'Departamento con terraza', location: 'Polanco', price: '$9,850,000', type: 'Departamento', status: 'Publicada', statusStyle: S.pub, visits: '871', agent: 'Jorge Peña', updated: 'Ayer', tone: '#DDD6CB' },
+        { id: 'ARC-1035', title: 'Penthouse vista panorámica', location: 'Santa Fe', price: '$14,900,000', type: 'Departamento', status: 'Apartada', statusStyle: S.hold, visits: '962', agent: 'Andrea Montes', updated: '26 nov', tone: '#D9D3DA' },
+        { id: 'ARC-1031', title: 'Casa en privada con lago', location: 'Juriquilla, Qro.', price: '$6,200,000', type: 'Casa', status: 'Publicada', statusStyle: S.pub, visits: '540', agent: 'Valeria Gómez', updated: '25 nov', tone: '#D6DCE2' },
+        { id: 'ARC-1029', title: 'Terreno arbolado', location: 'Valle de Bravo', price: '$4,300,000', type: 'Terreno', status: 'Publicada', statusStyle: S.pub, visits: '318', agent: 'Valeria Gómez', updated: '24 nov', tone: '#D3DBCB' },
+        { id: 'ARC-1027', title: 'Depto. remodelado frente al parque', location: 'Condesa', price: '$5,750,000', type: 'Departamento', status: 'Publicada', statusStyle: S.pub, visits: '486', agent: 'Andrea Montes', updated: '22 nov', tone: '#E0D8CF' },
+        { id: 'ARC-1049', title: 'Oficina corporativa', location: 'Paseo de la Reforma', price: '$11,200,000', type: 'Oficina', status: 'Borrador', statusStyle: S.draft, visits: '—', agent: 'Jorge Peña', updated: '21 nov', tone: '#DCDDDF' },
+        { id: 'ARC-1011', title: 'Casa estilo colonial', location: 'Coyoacán', price: '$8,900,000', type: 'Casa', status: 'Vendida', statusStyle: S.sold, visits: '1,102', agent: 'Valeria Gómez', updated: '18 nov', tone: '#E2D9CC' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

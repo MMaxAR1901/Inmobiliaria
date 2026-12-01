@@ -1,0 +1,134 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "AdminCalendario.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "is_interactive": true,
+      "title": "Admin · Calendario de visitas",
+      "w": 1440,
+      "x": 1520,
+      "y": 6700
+    },
+    "AdminPropiedades.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "title": "Admin · Propiedades",
+      "w": 1440,
+      "x": 3040,
+      "y": 6700
+    },
+    "AdminResumen.dc.html": {
+      "expand": "fill",
+      "h": 1180,
+      "title": "Admin · Resumen",
+      "w": 1440,
+      "x": 0,
+      "y": 6700
+    },
+    "Comprar.dc.html": {
+      "expand": "fill",
+      "h": 2900,
+      "is_interactive": true,
+      "title": "Sitio · Comprar",
+      "w": 1440,
+      "x": 1600,
+      "y": 0
+    },
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 4815,
+      "is_interactive": true,
+      "title": "Sitio · Inicio",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Propiedad.dc.html": {
+      "expand": "fill",
+      "h": 3300,
+      "is_interactive": true,
+      "title": "Sitio · Detalle de propiedad",
+      "w": 1440,
+      "x": 3161,
+      "y": 0
+    },
+    "MainMovil.dc.html": {
+      "h": 6000,
+      "is_interactive": true,
+      "title": "Celular · Inicio",
+      "w": 390,
+      "x": 0,
+      "y": 8600
+    },
+    "ComprarMovil.dc.html": {
+      "h": 7800,
+      "is_interactive": true,
+      "title": "Celular · Comprar",
+      "w": 390,
+      "x": 470,
+      "y": 8600
+    },
+    "PropiedadMovil.dc.html": {
+      "h": 6200,
+      "is_interactive": true,
+      "title": "Celular · Detalle de propiedad",
+      "w": 390,
+      "x": 940,
+      "y": 8600
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-28T12:00:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "titleSitio",
+    "titleAdmin",
+    "titleMovil"
+  ],
+  "notes": {
+    "titleMovil": {
+      "kind": "title1",
+      "maxW": 1330,
+      "text": "Vista celular",
+      "w": 240,
+      "x": 0,
+      "y": 8300
+    },
+    "titleAdmin": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Panel de administración",
+      "w": 240,
+      "x": 0,
+      "y": 6400
+    },
+    "titleSitio": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Sitio web público",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Propiedad.dc.html",
+    "Comprar.dc.html",
+    "AdminResumen.dc.html",
+    "AdminCalendario.dc.html",
+    "AdminPropiedades.dc.html",
+    "MainMovil.dc.html",
+    "ComprarMovil.dc.html",
+    "PropiedadMovil.dc.html"
+  ],
+  "pages": [],
+  "title": "Arca Inmobiliaria — Web y Panel Admin"
+}
