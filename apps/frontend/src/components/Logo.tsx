@@ -1,10 +1,10 @@
-import { Link } from 'react-router-dom'
+import Link from 'next/link'
 
 /** Logotipo "arca." en serif. `claro` = texto crema sobre fondo oscuro. */
 export default function Logo({ claro = true, className = '' }) {
   return (
     <Link
-      to="/"
+      href="/"
       aria-label="Arca Inmobiliaria, inicio"
       className={`font-serif text-[40px] leading-none tracking-tight no-underline ${claro ? 'text-crema' : 'text-tinta'} ${className}`}
     >

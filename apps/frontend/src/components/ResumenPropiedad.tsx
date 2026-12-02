@@ -1,9 +1,10 @@
-import { Auto, Bano, Cama, Superficie } from './Iconos.jsx'
+import type { Propiedad } from '@/data/propiedades'
+import { Auto, Bano, Cama, Superficie } from '@/components/Iconos'
 
-const valor = (v) => (v == null ? '—' : v)
+const valor = (v: number | null) => (v == null ? '—' : v)
 
 /** Fila de iconos con recámaras, baños, estacionamiento y m². */
-export default function ResumenPropiedad({ propiedad, className = '' }) {
+export default function ResumenPropiedad({ propiedad, className = '' }: { propiedad: Propiedad; className?: string }) {
   const m2 = propiedad.construccion ?? propiedad.terreno
   const items = [
     { Icono: Cama, n: valor(propiedad.recamaras), texto: 'Rec.', largo: 'recámaras' },

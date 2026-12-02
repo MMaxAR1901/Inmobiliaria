@@ -1,20 +1,24 @@
+'use client'
+
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
-import FondoCasa from '../components/FondoCasa.jsx'
-import FotoMuestra from '../components/FotoMuestra.jsx'
-import AgendaWhatsApp from '../components/AgendaWhatsApp.jsx'
-import { CasaLinea, Flecha } from '../components/Iconos.jsx'
-import { PROPIEDADES, formatoPrecio } from '../data/propiedades.js'
+import Link from 'next/link'
+import FondoCasa from '@/components/FondoCasa'
+import FotoMuestra from '@/components/FotoMuestra'
+import AgendaWhatsApp from '@/components/AgendaWhatsApp'
+import { CasaLinea, Flecha } from '@/components/Iconos'
+import { PROPIEDADES, formatoPrecio } from '@/data/propiedades'
 
 const CLAVE_INTRO = 'arca-intro-vista'
 
 /** Pantalla de carga con contador; se muestra una vez por sesión. */
 function usarCarga() {
-  const yaVista = typeof window !== 'undefined' && sessionStorage.getItem(CLAVE_INTRO)
-  const [pct, setPct] = useState(yaVista ? 100 : 0)
+  const [pct, setPct] = useState(0)
 
   useEffect(() => {
-    if (pct >= 100) return
+    if (sessionStorage.getItem(CLAVE_INTRO)) {
+      setPct(100)
+      return
+    }
     const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reducir) {
       setPct(100)
@@ -57,7 +61,7 @@ function Portada() {
           <div className="intro intro-d3 flex flex-wrap items-end justify-between gap-8">
             <div className="flex flex-wrap gap-3">
               <Link
-                to="/comprar"
+                href="/comprar"
                 className="etiqueta inline-flex min-h-[52px] items-center rounded-full bg-crema px-7 text-xs font-semibold text-tinta no-underline"
               >
                 Ver propiedades
@@ -145,7 +149,7 @@ function Destacadas() {
           const invertida = i % 2 === 1
           return (
             <article key={p.slug} className={`flex flex-wrap items-center gap-7 md:gap-[72px] ${invertida ? 'md:flex-row-reverse' : ''}`}>
-              <Link to={`/propiedades/${p.slug}`} className={`${invertida ? 'rv-r' : 'rv-l'} block min-w-0 flex-[1.3_1_520px] max-md:basis-full`}>
+              <Link href={`/propiedades/${p.slug}`} className={`${invertida ? 'rv-r' : 'rv-l'} block min-w-0 flex-[1.3_1_520px] max-md:basis-full`}>
                 <FotoMuestra tono={p.tono} className="h-[300px] md:h-[560px]" />
               </Link>
               <div
@@ -161,7 +165,7 @@ function Destacadas() {
                     {formatoPrecio(p.precio)} <span className="etiqueta font-sans text-gris">MXN</span>
                   </span>
                   <Link
-                    to={`/propiedades/${p.slug}`}
+                    href={`/propiedades/${p.slug}`}
                     className="etiqueta inline-flex min-h-11 items-center gap-2.5 border-b border-tinta text-xs font-semibold text-tinta no-underline"
                   >
                     Ver detalles <Flecha />
@@ -175,7 +179,7 @@ function Destacadas() {
 
       <div className="rv mt-40 flex justify-center">
         <Link
-          to="/comprar"
+          href="/comprar"
           className="etiqueta inline-flex h-16 min-w-[300px] items-center justify-center gap-3.5 rounded-full border border-tinta px-14 text-xs font-semibold text-tinta no-underline transition-colors hover:bg-tinta hover:text-crema"
         >
           Ver más <Flecha size={18} />

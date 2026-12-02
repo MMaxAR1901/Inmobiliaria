@@ -1,11 +1,12 @@
+'use client'
+
 import { useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
-import FondoCasa from '../components/FondoCasa.jsx'
-import FotoMuestra from '../components/FotoMuestra.jsx'
-import { Flecha, WhatsApp } from '../components/Iconos.jsx'
-import { ASESORES, buscarPropiedad, formatoPrecio } from '../data/propiedades.js'
-import { enlaceWhatsApp } from '../config.js'
-import NoEncontrada from './NoEncontrada.jsx'
+import Link from 'next/link'
+import FondoCasa from '@/components/FondoCasa'
+import FotoMuestra from '@/components/FotoMuestra'
+import { Flecha, WhatsApp } from '@/components/Iconos'
+import { ASESORES, formatoPrecio, type Propiedad } from '@/data/propiedades'
+import { enlaceWhatsApp } from '@/config'
 
 /** Próximos 5 días hábiles a partir de mañana. */
 function proximosDias() {
@@ -22,7 +23,7 @@ function proximosDias() {
 const HORARIOS = ['10:00', '11:00', '12:30', '14:00', '16:00', '17:30']
 const OCUPADOS = ['12:30', '16:00'] // Vendrá del calendario del backend
 
-function Dato({ valor, etiqueta }) {
+function Dato({ valor, etiqueta }: { valor: string | number | null; etiqueta: string }) {
   if (valor == null) return null
   return (
     <div className="flex flex-col gap-2 border-l border-crema/25 pl-5">
@@ -32,7 +33,7 @@ function Dato({ valor, etiqueta }) {
   )
 }
 
-function Reserva({ propiedad }) {
+function Reserva({ propiedad }: { propiedad: Propiedad }) {
   const dias = proximosDias()
   const [dia, setDia] = useState(0)
   const [hora, setHora] = useState('11:00')
@@ -125,11 +126,7 @@ function Reserva({ propiedad }) {
   )
 }
 
-export default function Propiedad() {
-  const { slug } = useParams()
-  const p = buscarPropiedad(slug)
-  if (!p) return <NoEncontrada />
-
+export default function PropiedadVista({ propiedad: p }: { propiedad: Propiedad }) {
   const esRenta = p.operacion === 'Renta'
 
   return (
@@ -140,9 +137,9 @@ export default function Propiedad() {
         <div aria-hidden="true" className="absolute inset-0 bg-[rgb(20_16_12/0.55)]" />
         <div className="relative mx-auto flex w-full max-w-[1376px] flex-col justify-between gap-10 px-5 pt-[130px] pb-12 md:px-8 md:pt-[150px]">
           <nav aria-label="Ruta" className="intro etiqueta flex flex-wrap gap-2.5 text-xs text-hueso">
-            <Link to="/" className="text-hueso no-underline">Inicio</Link>
+            <Link href="/" className="text-hueso no-underline">Inicio</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/comprar" className="text-hueso no-underline">{esRenta ? 'En renta' : 'En venta'}</Link>
+            <Link href="/comprar" className="text-hueso no-underline">{esRenta ? 'En renta' : 'En venta'}</Link>
             <span aria-hidden="true">/</span>
             <span>{p.ubicacion}</span>
           </nav>
@@ -232,7 +229,7 @@ export default function Propiedad() {
             </div>
           </div>
 
-          <Link to="/comprar" className="etiqueta inline-flex min-h-11 items-center gap-2.5 self-start border-b border-tinta font-semibold text-tinta no-underline">
+          <Link href="/comprar" className="etiqueta inline-flex min-h-11 items-center gap-2.5 self-start border-b border-tinta font-semibold text-tinta no-underline">
             <Flecha className="rotate-180" /> Ver todas las propiedades
           </Link>
         </div>

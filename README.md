@@ -5,7 +5,7 @@ Sitio web inmobiliario con panel de administrador. Monorepo con npm workspaces.
 ```
 arca-inmobiliaria/
 ├── apps/
-│   ├── frontend/        React + Vite + Tailwind CSS (sitio público)
+│   ├── frontend/        Next.js + React + TypeScript + Tailwind CSS (sitio público)
 │   └── backend/         API con Django REST Framework (estructura inicial)
 ├── diseno/              Archivos del diseño (canvas de Claude) usados como referencia
 ├── docker-compose.yml   PostgreSQL en contenedor
@@ -22,7 +22,7 @@ arca-inmobiliaria/
 
 ```bash
 npm install          # instala las dependencias de todos los paquetes
-npm run dev          # levanta el frontend en http://localhost:5173
+npm run dev          # levanta el frontend en http://localhost:3000
 ```
 
 Base de datos (cuando se inicie el backend):

@@ -1,14 +1,14 @@
-import { Link } from 'react-router-dom'
-import FotoMuestra from './FotoMuestra.jsx'
-import ResumenPropiedad from './ResumenPropiedad.jsx'
-import { Flecha } from './Iconos.jsx'
-import { formatoPrecio } from '../data/propiedades.js'
+import Link from 'next/link'
+import FotoMuestra from '@/components/FotoMuestra'
+import ResumenPropiedad from '@/components/ResumenPropiedad'
+import { Flecha } from '@/components/Iconos'
+import { formatoPrecio, type Propiedad } from '@/data/propiedades'
 
-export default function TarjetaPropiedad({ propiedad: p }) {
+export default function TarjetaPropiedad({ propiedad: p }: { propiedad: Propiedad }) {
   const url = `/propiedades/${p.slug}`
   return (
     <article className="rv flex flex-col gap-5">
-      <Link to={url} aria-label={`Ver ${p.titulo}`} className="rv-img block">
+      <Link href={url} aria-label={`Ver ${p.titulo}`} className="rv-img block">
         <FotoMuestra tono={p.tono} className="h-80">
           {p.etiqueta && (
             <span className="etiqueta absolute top-4 left-4 inline-flex min-h-7 items-center rounded-full bg-terracota px-3 text-[10px] font-semibold text-crema">
@@ -30,7 +30,7 @@ export default function TarjetaPropiedad({ propiedad: p }) {
           <span className="etiqueta font-sans text-gris">MXN{p.operacion === 'Renta' ? ' / mes' : ''}</span>
         </span>
         <Link
-          to={url}
+          href={url}
           className="etiqueta inline-flex min-h-11 items-center gap-2.5 rounded-full border border-tinta px-[22px] font-semibold text-tinta no-underline transition-colors hover:bg-tinta hover:text-crema"
         >
           Ver más <Flecha size={14} />

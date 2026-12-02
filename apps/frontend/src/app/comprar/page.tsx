@@ -1,18 +1,30 @@
-import { useMemo, useState } from 'react'
-import { Link } from 'react-router-dom'
-import TarjetaPropiedad from '../components/TarjetaPropiedad.jsx'
-import { PROPIEDADES, TIPOS, ZONAS } from '../data/propiedades.js'
+'use client'
 
-const INICIAL = { operacion: 'Todas', tipo: 'Todas', recamaras: 0, zona: 'Todas', max: 0, estacionamiento: 0, orden: 'reciente' }
+import { useMemo, useState, type ReactNode } from 'react'
+import Link from 'next/link'
+import TarjetaPropiedad from '@/components/TarjetaPropiedad'
+import { PROPIEDADES, TIPOS, ZONAS, type Propiedad } from '@/data/propiedades'
 
-const PRECIOS = [
+const INICIAL: Filtros = { operacion: 'Todas', tipo: 'Todas', recamaras: 0, zona: 'Todas', max: 0, estacionamiento: 0, orden: 'reciente' }
+
+type Filtros = {
+  operacion: string
+  tipo: string
+  recamaras: number
+  zona: string
+  max: number
+  estacionamiento: number
+  orden: string
+}
+
+const PRECIOS: [number, string][] = [
   [0, 'Sin límite'],
   [5000000, '$5,000,000'],
   [10000000, '$10,000,000'],
   [20000000, '$20,000,000'],
 ]
 
-function Pildora({ activa, onClick, children }) {
+function Pildora({ activa, onClick, children }: { activa: boolean; onClick: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
@@ -32,7 +44,7 @@ const selectFiltro =
 
 export default function Comprar() {
   const [f, setF] = useState(INICIAL)
-  const cambiar = (clave, valor) => setF((prev) => ({ ...prev, [clave]: valor }))
+  const cambiar = <K extends keyof Filtros>(clave: K, valor: Filtros[K]) => setF((prev) => ({ ...prev, [clave]: valor }))
 
   const resultados = useMemo(() => {
     let lista = PROPIEDADES.filter(
@@ -44,7 +56,7 @@ export default function Comprar() {
         (p.recamaras ?? 0) >= f.recamaras &&
         (p.estacionamiento ?? 0) >= f.estacionamiento,
     )
-    const m2 = (p) => p.construccion ?? p.terreno ?? 0
+    const m2 = (p: Propiedad) => p.construccion ?? p.terreno ?? 0
     if (f.orden === 'precio-asc') lista = [...lista].sort((a, b) => a.precio - b.precio)
     if (f.orden === 'precio-desc') lista = [...lista].sort((a, b) => b.precio - a.precio)
     if (f.orden === 'm2') lista = [...lista].sort((a, b) => m2(b) - m2(a))
@@ -57,7 +69,7 @@ export default function Comprar() {
       <section className="bg-tinta text-crema">
         <div className="mx-auto flex max-w-[1376px] flex-col gap-9 px-5 pt-[150px] pb-14 md:px-8 md:pt-[170px]">
           <nav aria-label="Ruta" className="intro etiqueta flex gap-2.5 text-xs text-arena">
-            <Link to="/" className="text-arena no-underline">Inicio</Link>
+            <Link href="/" className="text-arena no-underline">Inicio</Link>
             <span aria-hidden="true">/</span>
             <span>Comprar</span>
           </nav>
@@ -96,7 +108,7 @@ export default function Comprar() {
           <fieldset className="m-0 flex flex-col gap-2.5 border-0 p-0">
             <legend className="etiqueta mb-2.5 text-cafe-claro">Recámaras</legend>
             <div className="flex flex-wrap gap-2">
-              {[[0, 'Todas'], [1, '1+'], [2, '2+'], [3, '3+'], [4, '4+']].map(([n, l]) => (
+              {([[0, 'Todas'], [1, '1+'], [2, '2+'], [3, '3+'], [4, '4+']] as [number, string][]).map(([n, l]) => (
                 <Pildora key={n} activa={f.recamaras === n} onClick={() => cambiar('recamaras', n)}>{l}</Pildora>
               ))}
             </div>

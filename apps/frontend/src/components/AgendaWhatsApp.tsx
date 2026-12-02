@@ -1,7 +1,9 @@
+'use client'
+
 import { useState } from 'react'
-import { enlaceWhatsApp } from '../config.js'
-import { PROPIEDADES } from '../data/propiedades.js'
-import { WhatsApp } from './Iconos.jsx'
+import { enlaceWhatsApp } from '@/config'
+import { PROPIEDADES } from '@/data/propiedades'
+import { WhatsApp } from '@/components/Iconos'
 
 const campo =
   'min-h-11 border-0 border-b border-tinta-campo bg-transparent p-0 text-[17px] tracking-normal normal-case text-crema outline-none focus:border-crema'

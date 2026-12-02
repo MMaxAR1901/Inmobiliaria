@@ -1,12 +1,12 @@
-import { Link } from 'react-router-dom'
-import Logo from './Logo.jsx'
-import { CONTACTO } from '../config.js'
+import Link from 'next/link'
+import Logo from '@/components/Logo'
+import { CONTACTO } from '@/config'
 
 const ENLACES = [
-  { to: '/comprar', label: 'Propiedades' },
-  { to: '/#nosotros', label: 'Nosotros' },
-  { to: '/admin', label: 'Agentes' },
-  { to: '/aviso-de-privacidad', label: 'Aviso de privacidad' },
+  { href: '/comprar', label: 'Propiedades' },
+  { href: '/#nosotros', label: 'Nosotros' },
+  { href: '/admin', label: 'Agentes' },
+  { href: '/aviso-de-privacidad', label: 'Aviso de privacidad' },
 ]
 
 export default function Footer() {
@@ -23,7 +23,7 @@ export default function Footer() {
           </div>
           <nav aria-label="Pie de página" className="flex flex-wrap gap-x-7 gap-y-1">
             {ENLACES.map((e) => (
-              <Link key={e.label} to={e.to} className="etiqueta inline-flex min-h-11 items-center text-xs text-tinta no-underline">
+              <Link key={e.label} href={e.href} className="etiqueta inline-flex min-h-11 items-center text-xs text-tinta no-underline">
                 {e.label}
               </Link>
             ))}

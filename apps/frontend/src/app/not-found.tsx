@@ -1,7 +1,10 @@
-import { Link, useLocation } from 'react-router-dom'
+'use client'
 
-export default function NoEncontrada() {
-  const { pathname } = useLocation()
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+
+export default function NotFound() {
+  const pathname = usePathname()
   const esAdmin = pathname.startsWith('/admin')
 
   return (
@@ -18,7 +21,7 @@ export default function NoEncontrada() {
             : 'Puede que la propiedad ya no esté publicada o que el enlace tenga un error.'}
         </p>
         <Link
-          to="/comprar"
+          href="/comprar"
           className="etiqueta inline-flex min-h-[52px] items-center self-start rounded-full bg-crema px-7 text-xs font-semibold text-tinta no-underline"
         >
           Ver propiedades
