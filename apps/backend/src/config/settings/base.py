@@ -74,7 +74,7 @@ DATABASES = {
         "NAME": env.str("POSTGRES_DB", default="arca"),
         "USER": env.str("POSTGRES_USER", default="arca"),
         "PASSWORD": env.str("POSTGRES_PASSWORD", default=""),
-        "HOST": env.str("POSTGRES_HOST", default="localhost"),
+        "HOST": env.str("POSTGRES_HOST", default="127.0.0.1"),
         "PORT": env.int("POSTGRES_PORT", default=5432),
     }
 }
