@@ -1,5 +1,5 @@
-import type { Propiedad } from '@/data/propiedades'
-import { Auto, Bano, Cama, Superficie } from '@/components/Iconos'
+import type { Propiedad } from '../types'
+import { Auto, Bano, Cama, Superficie } from '@/components/ui/Iconos'
 
 const valor = (v: number | null) => (v == null ? '—' : v)
 

@@ -3,16 +3,10 @@
 import { useEffect, useState } from 'react'
 import { usePathname } from 'next/navigation'
 import Link from 'next/link'
-import Logo from '@/components/Logo'
-import { Cerrar, Menu } from '@/components/Iconos'
-
-const ENLACES = [
-  { href: '/comprar', label: 'Comprar' },
-  { href: '/#vender', label: 'Vender' },
-  { href: '/#desarrollos', label: 'Desarrollos' },
-  { href: '/#nosotros', label: 'Nosotros' },
-  { href: '/#agendar', label: 'Contacto' },
-]
+import Logo from '@/components/layout/Logo'
+import NavegacionPrincipal from '@/components/layout/NavegacionPrincipal'
+import MenuMovil from '@/components/layout/MenuMovil'
+import { Cerrar, Menu } from '@/components/ui/Iconos'
 
 export default function Header() {
   const [abierto, setAbierto] = useState(false)
@@ -25,20 +19,7 @@ export default function Header() {
     <header className="absolute inset-x-0 top-0 z-20 text-crema">
       <div className="mx-auto flex max-w-[1376px] items-center justify-between gap-3 px-5 py-[18px] md:gap-8 md:px-8 md:py-7">
         <Logo />
-
-        <nav aria-label="Principal" className="hidden flex-1 flex-wrap justify-center gap-x-7 gap-y-2 md:flex">
-          {ENLACES.map((e) => (
-            <Link
-              key={e.label}
-              href={e.href}
-              className={`etiqueta inline-flex min-h-11 items-center text-xs text-crema no-underline ${
-                e.href === '/comprar' && pathname.startsWith('/comprar') ? 'border-b border-terracota-claro font-semibold' : ''
-              }`}
-            >
-              {e.label}
-            </Link>
-          ))}
-        </nav>
+        <NavegacionPrincipal pathname={pathname} />
 
         <div className="flex items-center gap-3 md:gap-5">
           <Link href="/admin" className="etiqueta hidden min-h-11 items-center text-xs text-crema no-underline md:inline-flex">
@@ -63,23 +44,7 @@ export default function Header() {
         </div>
       </div>
 
-      {abierto && (
-        <nav id="menu-movil" aria-label="Menú móvil" className="flex flex-col bg-tinta px-5 pt-2 pb-8 md:hidden">
-          {ENLACES.map((e) => (
-            <Link
-              key={e.label}
-              href={e.href}
-              onClick={() => setAbierto(false)}
-              className="flex min-h-16 items-center border-b border-tinta-borde font-serif text-4xl text-crema no-underline"
-            >
-              {e.label}
-            </Link>
-          ))}
-          <Link href="/admin" className="etiqueta mt-3 flex min-h-14 items-center font-semibold text-arena no-underline">
-            Acceso agentes
-          </Link>
-        </nav>
-      )}
+      {abierto && <MenuMovil onNavegar={() => setAbierto(false)} />}
     </header>
   )
 }

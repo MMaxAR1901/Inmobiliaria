@@ -1,9 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { enlaceWhatsApp } from '@/config'
-import { PROPIEDADES } from '@/data/propiedades'
-import { WhatsApp } from '@/components/Iconos'
+import BotonWhatsApp from '@/components/ui/BotonWhatsApp'
+import { PROPIEDADES } from '@/features/propiedades'
 
 const campo =
   'min-h-11 border-0 border-b border-tinta-campo bg-transparent p-0 text-[17px] tracking-normal normal-case text-crema outline-none focus:border-crema'
@@ -45,14 +44,9 @@ export default function AgendaWhatsApp() {
             Fecha preferida
             <input type="date" className={`${campo} [color-scheme:dark]`} value={fecha} onChange={(e) => setFecha(e.target.value)} />
           </label>
-          <a
-            href={enlaceWhatsApp(mensaje)}
-            target="_blank"
-            rel="noopener"
-            className="etiqueta col-span-full inline-flex min-h-14 items-center gap-3 justify-self-start rounded-full bg-crema px-8 text-xs font-semibold text-tinta no-underline transition-colors hover:bg-hueso"
-          >
-            <WhatsApp /> Agendar por WhatsApp
-          </a>
+          <BotonWhatsApp mensaje={mensaje} className="col-span-full justify-self-start px-8">
+            Agendar por WhatsApp
+          </BotonWhatsApp>
         </form>
       </div>
     </section>

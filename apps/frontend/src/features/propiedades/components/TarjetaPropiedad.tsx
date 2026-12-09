@@ -1,8 +1,9 @@
 import Link from 'next/link'
-import FotoMuestra from '@/components/FotoMuestra'
-import ResumenPropiedad from '@/components/ResumenPropiedad'
-import { Flecha } from '@/components/Iconos'
-import { formatoPrecio, type Propiedad } from '@/data/propiedades'
+import FotoMuestra from '@/components/ui/FotoMuestra'
+import { Flecha } from '@/components/ui/Iconos'
+import ResumenPropiedad from './ResumenPropiedad'
+import PrecioPropiedad from './PrecioPropiedad'
+import type { Propiedad } from '../types'
 
 export default function TarjetaPropiedad({ propiedad: p }: { propiedad: Propiedad }) {
   const url = `/propiedades/${p.slug}`
@@ -25,10 +26,7 @@ export default function TarjetaPropiedad({ propiedad: p }: { propiedad: Propieda
       </div>
       <ResumenPropiedad propiedad={p} />
       <div className="flex flex-wrap items-center justify-between gap-4">
-        <span className="font-serif text-[34px] leading-none">
-          {formatoPrecio(p.precio)}{' '}
-          <span className="etiqueta font-sans text-gris">MXN{p.operacion === 'Renta' ? ' / mes' : ''}</span>
-        </span>
+        <PrecioPropiedad propiedad={p} className="text-[34px]" />
         <Link
           href={url}
           className="etiqueta inline-flex min-h-11 items-center gap-2.5 rounded-full border border-tinta px-[22px] font-semibold text-tinta no-underline transition-colors hover:bg-tinta hover:text-crema"

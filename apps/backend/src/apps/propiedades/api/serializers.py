@@ -27,10 +27,15 @@ class AmenidadSerializer(serializers.ModelSerializer):
     
 class PropiedadSerializer(serializers.ModelSerializer):
     """Serializador para el modelo Propiedad."""
-
+    tipo_propiedad_nombre = serializers.CharField(source="tipo_propiedad.nombre", read_only=True)
     class Meta:
         model = Propiedad
-        fields = "__all__"
+        fields = [
+    "id", "nombre", "slug", "direccion", "zona", "descripcion",
+    "operacion", "estado", "tipo_propiedad", "tipo_propiedad_nombre",
+    "precio", "recamaras", "banos", "estacionamiento",
+    "construccion_m2", "terreno_m2", "destacada","amenidades", "asesor", "created_at", "updated_at"
+    ]
     
     def create(self, validated_data):
         """Crea una nueva instancia de Propiedad."""

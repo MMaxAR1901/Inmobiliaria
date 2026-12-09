@@ -7,6 +7,6 @@ app_name = "usuarios"
 
 
 router = DefaultRouter()
-router.register(r"users", UserViewSet, basename="user")
+router.register(r"usuarios", UserViewSet, basename="user")
 
 urlpatterns = router.urls

@@ -1,13 +1,7 @@
 import Link from 'next/link'
-import Logo from '@/components/Logo'
-import { CONTACTO } from '@/config'
-
-const ENLACES = [
-  { href: '/comprar', label: 'Propiedades' },
-  { href: '/#nosotros', label: 'Nosotros' },
-  { href: '/admin', label: 'Agentes' },
-  { href: '/aviso-de-privacidad', label: 'Aviso de privacidad' },
-]
+import Logo from '@/components/layout/Logo'
+import { CONTACTO } from '@/config/contacto'
+import { ENLACES_PIE } from '@/config/navegacion'
 
 export default function Footer() {
   const redes = Object.entries(CONTACTO.redes).filter(([, url]) => url)
@@ -22,7 +16,7 @@ export default function Footer() {
             </span>
           </div>
           <nav aria-label="Pie de página" className="flex flex-wrap gap-x-7 gap-y-1">
-            {ENLACES.map((e) => (
+            {ENLACES_PIE.map((e) => (
               <Link key={e.label} href={e.href} className="etiqueta inline-flex min-h-11 items-center text-xs text-tinta no-underline">
                 {e.label}
               </Link>

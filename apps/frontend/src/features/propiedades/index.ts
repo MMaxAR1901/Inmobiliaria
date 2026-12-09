@@ -1,0 +1,7 @@
+export { default as TarjetaPropiedad } from './components/TarjetaPropiedad'
+export { default as ResumenPropiedad } from './components/ResumenPropiedad'
+export { default as PrecioPropiedad } from './components/PrecioPropiedad'
+export { PROPIEDADES, ASESORES } from './data/propiedades.mock'
+export { ZONAS, TIPOS } from './constants'
+export { formatoPrecio, buscarPropiedad, destacadas, listarPropiedades, sufijoPrecio } from './utils'
+export type { Propiedad, Asesor, Operacion, TipoPropiedad } from './types'

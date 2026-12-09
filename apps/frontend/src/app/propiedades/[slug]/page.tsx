@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import PropiedadVista from '@/components/PropiedadVista'
-import { PROPIEDADES, buscarPropiedad } from '@/data/propiedades'
+import { PropiedadDetalle } from '@/features/propiedad-detalle'
+import { PROPIEDADES, buscarPropiedad } from '@/features/propiedades'
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -19,5 +19,5 @@ export default async function PaginaPropiedad({ params }: Props) {
   const { slug } = await params
   const p = buscarPropiedad(slug)
   if (!p) notFound()
-  return <PropiedadVista propiedad={p} />
+  return <PropiedadDetalle propiedad={p} />
 }

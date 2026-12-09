@@ -1,4 +1,6 @@
-// Datos de ejemplo. Se reemplazarán por la API del backend.
+// Datos de ejemplo. Se reemplazarán por la API del backend (ver services/propiedades.ts).
+import type { Asesor, Propiedad } from '../types'
+
 const AMENIDADES_CASA = ['Jardín privado', 'Seguridad 24 h', 'Cocina equipada', 'Cuarto de servicio', 'Estudio', 'Bodega']
 const AMENIDADES_DEPTO = ['Gimnasio', 'Roof garden', 'Seguridad 24 h', 'Elevador', 'Terraza', 'Cocina equipada']
 
@@ -6,33 +8,6 @@ export const ASESORES: Record<string, Asesor> = {
   am: { nombre: 'Andrea Montes', iniciales: 'AM' },
   jp: { nombre: 'Jorge Peña', iniciales: 'JP' },
   vg: { nombre: 'Valeria Gómez', iniciales: 'VG' },
-}
-
-export type Asesor = { nombre: string; iniciales: string }
-export type Operacion = 'Venta' | 'Renta'
-export type TipoPropiedad = 'Casa' | 'Departamento' | 'Terreno'
-
-export type Propiedad = {
-  slug: string
-  titulo: string
-  tituloCorto: [string, string]
-  operacion: Operacion
-  tipo: TipoPropiedad
-  zona: string
-  ubicacion: string
-  precio: number
-  recamaras: number | null
-  banos: number | null
-  estacionamiento: number | null
-  construccion: number | null
-  terreno: number | null
-  etiqueta: string | null
-  destacada: boolean
-  tono: string
-  asesor: string
-  resumen: string
-  descripcion: string[]
-  amenidades: string[]
 }
 
 export const PROPIEDADES: Propiedad[] = [
@@ -146,13 +121,3 @@ export const PROPIEDADES: Propiedad[] = [
   },
 ]
 
-export const ZONAS: string[] = ['CDMX', 'Querétaro', 'Edo. Méx.']
-export const TIPOS: TipoPropiedad[] = ['Casa', 'Departamento', 'Terreno']
-
-export function formatoPrecio(n: number) {
-  return '$' + n.toLocaleString('en-US')
-}
-
-export function buscarPropiedad(slug: string) {
-  return PROPIEDADES.find((p) => p.slug === slug)
-}

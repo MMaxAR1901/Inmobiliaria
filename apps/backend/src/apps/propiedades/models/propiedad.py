@@ -48,13 +48,15 @@ class Propiedad(ModeloBase):
         blank=True,
         related_name="propiedades",
     )
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
     destacada = models.BooleanField(default=False)
 
     class Meta:
         db_table = "propiedades"
         verbose_name = "propiedad"
         verbose_name_plural = "propiedades"
-        ordering = ["-creado_en"]
+        ordering = ["-created_at"]
         indexes = [models.Index(fields=["operacion", "estado"])]
         constraints = [
             models.CheckConstraint(

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
-import Header from '@/components/Header'
-import Footer from '@/components/Footer'
+import Header from '@/components/layout/Header'
+import Footer from '@/components/layout/Footer'
+import Providers from './providers'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -21,11 +22,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
-        <div className="relative min-h-screen overflow-x-hidden">
-          <Header />
-          <main>{children}</main>
-          <Footer />
-        </div>
+        <Providers>
+          <div className="relative min-h-screen overflow-x-hidden">
+            <Header />
+            <main>{children}</main>
+            <Footer />
+          </div>
+        </Providers>
       </body>
     </html>
   )
